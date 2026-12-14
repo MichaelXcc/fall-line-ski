@@ -7,7 +7,7 @@
 <button class="cta" onclick="watch()"><svg width="17" height="18" viewBox="0 0 20 20"><path d="M3 1 19 10 3 19Z"/></svg>Watch the demo <em>0:15</em></button></div></div></div>
 <nav><div class="wrap" id="nav"></div></nav><main class="wrap" id="content"></main>
 <a class="wrap nextUnit" href="./kidturn.html"><span>Follow the trail<small>儿童犁式转弯</small></span><b>Next →</b></a><footer class="wrap row"><span>FALL LINE　/　06　·　Magi 2 · AI<small>AI 示范与动作图解 · 依据 双板1 · 中级第 6 项</small></span><button onclick="scrollTo(0,0)">Top ↑</button></footer>
-<dialog id="film"><div class="row"><span>Target stop · AI</span><a style="color:white" href="./kidglide-1080.mp4" target="_blank" rel="noopener">1080p ↗</a><button onclick="film.close()" aria-label="Close">✕</button></div><video controls playsinline></video><a class="lessonReturn" href="./courses.html#ski-intermediate" data-unit="kidglide"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to lessons <small>返回课程列表</small></a></dialog><div class="lessonDock"><a class="lessonReturn" href="./courses.html#ski-intermediate" data-unit="kidglide"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to lessons <small>返回课程列表</small></a></div><script>document.querySelectorAll(".lessonReturn").forEach(a=>a.addEventListener("click",()=>{try{sessionStorage.returnUnit=a.dataset.unit}catch{}}))</script>
+<dialog id="film"><div class="row"><span>Target stop · AI</span><a style="color:white" href="./kidglide-1080.mp4?v=tech3" target="_blank" rel="noopener">1080p ↗</a><button onclick="film.close()" aria-label="Close">✕</button></div><video controls playsinline></video><a class="lessonReturn" href="./courses.html#ski-intermediate" data-unit="kidglide"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to lessons <small>返回课程列表</small></a></dialog><div class="lessonDock"><a class="lessonReturn" href="./courses.html#ski-intermediate" data-unit="kidglide"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to lessons <small>返回课程列表</small></a></div><script>document.querySelectorAll(".lessonReturn").forEach(a=>a.addEventListener("click",()=>{try{sessionStorage.returnUnit=a.dataset.unit}catch{}}))</script>
 <script>
 const $=q=>document.querySelector(q),bi=(x,y)=>`<span>${x}<small>${y}</small></span>`,para=(...a)=>'<p>'+bi(...a)+'</p>',note=(...a)=>'<div class="note">'+bi(...a)+'</div>'
 const icon=d=>`<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>`
@@ -16,7 +16,7 @@ let tab=0,step=0,left=true,rate=1,log={checks:[],memo:''},media={},answer=-1
 try{log=JSON.parse(localStorage.fallLine_kidglide)||log}catch{}
 function save(){try{localStorage.fallLine_kidglide=JSON.stringify(log)}catch{$('#saved').innerHTML=bi('This session only','仅本次有效')}}
 function language(){document.body.classList.toggle('en');try{localStorage.uiLang=document.body.classList.contains('en')?'EN':'EN + 中'}catch{}$('#lang').textContent=document.body.classList.contains('en')?'EN':'EN + 中'}
-function src(kind){return './kidglide.mp4'}
+function src(kind){return './kidglide.mp4?v=tech3'}
 function stop(){window.speechSynthesis?.cancel();document.querySelectorAll('video').forEach(v=>v.pause())}
 function watch(){stop();let v=$('#film video');v.src=src('demo');film.showModal();v.play().catch(()=>{})}
 $('#film').onclose=stop
@@ -46,7 +46,7 @@ ${step===lessons.length-1?note(...unit.coach):''}<div class="btns"><button class
 function pausePlay(){let v=player();if(v.paused)v.play().catch(()=>{});else v.pause()}
 function player(){return $('.screen video')}
 function loadVideo(){let v=player(),[s,e]=lessons[step].slice(-2);v.src=src('demo')
-v.onloadedmetadata=()=>{v.currentTime=s+.05;v.playbackRate=rate};v.onerror=()=>{v.onerror=null;v.src="./kidglide-1080.mp4"}
+v.onloadedmetadata=()=>{v.currentTime=s+.05;v.playbackRate=rate};v.onerror=()=>{v.onerror=null;v.src="./kidglide-1080.mp4?v=tech3"}
 v.onpause=()=>{if(player()===v){$('#pp').textContent='▶';$('#pp').setAttribute('aria-label','Play')}}
 v.onplay=()=>{$('#pp').textContent='Ⅱ';$('#pp').setAttribute('aria-label','Pause');if(v.currentTime<s||v.currentTime>=e-.26)v.currentTime=s}
 v.ontimeupdate=()=>{if(v.paused)return;if(v.currentTime>=e-.13){if(v.dataset.loop==='yes')v.currentTime=s;else {v.pause();v.currentTime=e-.24}}}
