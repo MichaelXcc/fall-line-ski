@@ -27,7 +27,7 @@ function render(f='All'){
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+b))
  filters.innerHTML=Object.keys(labels).filter(t=>t==='All'||rows.some(r=>r.tag===t)).map(t=>`<button class="${f===t?'chosen':''}" onclick="render('${t}')">${t}<small>${labels[t]}</small></button>`).join('')
  cards.innerHTML=rows.filter(r=>f==='All'||r.tag===f).map(r=>{let count=0;try{count=JSON.parse(localStorage[r.key]).checks.filter(Boolean).length}catch{}
- return `<a class="card" href="./${r.id}.html"><div class="shot"><img loading="lazy" alt="" src="./${r.id}.jpg"><b>▶ 0:${r.d}</b></div><div><em>${r.n}　/　${r.tag.toUpperCase()}</em><h3>${r.t}<small>${r.z}</small></h3><span class="log">${count===3?'✓ ':''}${count} / 3 checks</span></div></a>`}).join('')
+ return `<a class="card" href="./${r.id==='index'?'wedge':r.id}.html"><div class="shot"><img loading="lazy" alt="" src="./${r.id}.jpg"><b>▶ 0:${r.d}</b></div><div><em>${r.n}　/　${r.tag.toUpperCase()}</em><h3>${r.t}<small>${r.z}</small></h3><span class="log">${count===3?'✓ ':''}${count} / 3 checks</span></div></a>`}).join('')
 }
 onhashchange=()=>{render();document.querySelector('nav').scrollIntoView()};onpageshow=()=>render(selected);render()
 </script></body></html>
