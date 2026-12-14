@@ -19,3 +19,12 @@ dialog{padding:0;width:min(94%,470px);border:0;background:#0b2336;color:white;bo
 h1{font-size:clamp(76px,8.4vw,122px)}.hero .intro{padding:52px 0 48px}
 @media(max-width:740px){h1{font-size:clamp(43px,14vw,86px)}.hero .intro{padding:105px 0 26px}.shelf{padding-block:3px}.shelf a{font-size:13px}.shelf{font-size:11px}.tags{gap:10px;flex-wrap:wrap}}
 @media(max-width:380px){.tools button{font-size:12px;padding:0 4px}}
+
+.lessonDock{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:6px 12px calc(6px + env(safe-area-inset-bottom));background:#f6f7f4fa;border-top:1px solid #cfdbdf}
+.lessonReturn{display:flex;align-items:center;justify-content:center;gap:10px;background:#0d293e;color:white;text-decoration:none;font-size:16px;min-height:46px;border-radius:14px;margin:auto;width:min(100%,470px)}
+.lessonReturn:hover{background:#163f5b}.lessonReturn small{margin:0;color:#d0e4f4;font-size:12px}.lessonReturn svg{color:#ff804d}
+body.withDock{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+html:has(.lessonDock){scroll-padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+dialog .lessonReturn{border-top:1px solid #ffffff30;border-radius:0}
+dialog:has(.lessonReturn) video{height:min(70dvh,calc(90dvh - 108px))}
+dialog[open]+.lessonDock{display:none}

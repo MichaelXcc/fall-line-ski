@@ -84,7 +84,24 @@ function render(f='All'){
  document.querySelector('nav b').innerHTML=sport+'<small>'+zh+'</small>'
  filters.innerHTML=rows.length<4||new Set(rows.map(r=>r.tag)).size===1?'':Object.keys(labels).filter(t=>t==='All'||rows.some(r=>r.tag===t)).map(t=>`<button class="${f===t?'chosen':''}" onclick="render('${t}')">${['Beginner','Intermediate'].includes(t)?'Technique':t}<small>${labels[t]}</small></button>`).join('')
  cards.innerHTML=rows.filter(r=>f==='All'||r.tag===f).map(r=>{let count=0;try{count=JSON.parse(localStorage[r.key]).checks.filter(Boolean).length}catch{}
- return `<a class="card" href="./${r.id==='index'?'wedge':r.id}.html"><div class="shot"><img loading="lazy" alt="" src="./${r.id}.jpg"><b>▶ 0:${r.d}</b></div><div><em>${r.n}　/　${r.tag.toUpperCase()}</em><h3>${r.t}<small>${r.z}</small></h3><span class="log">${count===3?'✓ ':''}${count} / 3 checks</span></div></a>`}).join('')
+ return `<a class="card" data-unit="${r.id}" href="./${r.id==='index'?'wedge':r.id}.html"><div class="shot"><img loading="lazy" alt="" src="./${r.id}.jpg"><b>▶ 0:${r.d}</b></div><div><em>${r.n}　/　${r.tag.toUpperCase()}</em><h3>${r.t}<small>${r.z}</small></h3><span class="log">${count===3?'✓ ':''}${count} / 3 checks</span></div></a>`}).join('')
 }
-onhashchange=()=>{render();window.scrollTo(0,0)};onpageshow=()=>render(selected);render()
+onhashchange=()=>{render();window.scrollTo(0,0)};cards.addEventListener('click',e=>{
+ const card=e.target.closest('.card')
+ if(card)try{sessionStorage.listFilter=JSON.stringify([card.dataset.unit,selected])}catch{}
+})
+onpageshow=()=>{
+ let unit,filter
+ try{
+  unit=sessionStorage.returnUnit
+  sessionStorage.removeItem('returnUnit')
+  const [id,f]=JSON.parse(sessionStorage.listFilter||'[]')
+  if(id===unit && labels[f])filter=f
+ }catch{}
+ render(filter||selected)
+ if(unit){
+  const card=Array.from(cards.children).find(c=>c.dataset.unit===unit)
+  if(card)requestAnimationFrame(()=>card.scrollIntoView({block:'center'}))
+ }
+};render()
 </script></body></html>
