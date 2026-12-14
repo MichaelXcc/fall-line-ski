@@ -1,0 +1,256 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Climbing · Fall Line Ski School</title>
+<link rel="stylesheet" href="./class.css">
+<body><div class="shelf"><a href="./courses.html#ski"><i>☰</i>All lessons <small>课程目录</small></a><span>Ski　03 / 15</span></div><div class="hero"><div class="wrap">
+<header><b><svg viewBox="0 0 48 36" width="43" height="33"><path fill="#ff652a" d="M0 32 18 3h8L8 32zm14 0L30 6l18 26h-9L30 19l-8 13z"/></svg> FALL LINE</b><button id="lang" onclick="language()">EN + 中</button></header>
+<div class="intro"><div class="kicker">Alpine skiing　/　03</div><h1>CLIMBING<small>双板 · 登坡技术</small></h1>
+<div class="tags"><span><i class="dot"></i>Gentle slope</span><span>↘　Coach-led</span></div>
+<button class="cta" onclick="watch()"><svg width="17" height="18" viewBox="0 0 20 20"><path d="M3 1 19 10 3 19Z"/></svg>Watch the demo <em>0:15</em></button></div></div></div>
+<nav><div class="wrap" id="nav"></div></nav><main class="wrap" id="content"></main>
+<a class="wrap nextUnit" href="./stance.html"><span>Basic stance<small>基本站姿</small></span><b>Next →</b></a><footer class="wrap row"><span>FALL LINE　/　03　·　Magi 2 · AI<small>AI 示范与动作图解 · 依据 双板1 · 初级第 3 项</small></span><button onclick="scrollTo(0,0)">Top ↑</button></footer>
+<dialog id="film"><div class="row"><span>Climbing · AI</span><a style="color:white" href="./climb-1080.mp4" target="_blank" rel="noopener">1080p ↗</a><button onclick="film.close()" aria-label="Close">✕</button></div><video controls playsinline></video></dialog>
+<script>
+const $=q=>document.querySelector(q),bi=(x,y)=>`<span>${x}<small>${y}</small></span>`,para=(...a)=>'<p>'+bi(...a)+'</p>',note=(...a)=>'<div class="note">'+bi(...a)+'</div>'
+const icon=d=>`<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>`
+const tabs=[['Before class','课前预习','M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20ZM12 6V21'],['On the snow','课中演示','M1 20L10 4L15 13L18 8L23 20ZM6 11L10 13L13 10'],['After class','课后复习','M19 8V4H4V21H19V14M9 11L12 14L22 4']]
+let tab=0,step=0,left=true,rate=1,log={checks:[],memo:''},media={},answer=-1
+try{log=JSON.parse(localStorage.fallLine_climb)||log}catch{}
+function save(){try{localStorage.fallLine_climb=JSON.stringify(log)}catch{$('#saved').innerHTML=bi('This session only','仅本次有效')}}
+function language(){document.body.classList.toggle('en');try{localStorage.uiLang=document.body.classList.contains('en')?'EN':'EN + 中'}catch{}$('#lang').textContent=document.body.classList.contains('en')?'EN':'EN + 中'}
+function src(kind){return './climb.mp4'}
+function stop(){window.speechSynthesis?.cancel();document.querySelectorAll('video').forEach(v=>v.pause())}
+function watch(){stop();let v=$('#film video');v.src=src('demo');film.showModal();v.play().catch(()=>{})}
+$('#film').onclose=stop
+function focusLesson(){scrollTo(0,$('nav').offsetHeight?window.scrollY+$('#content').getBoundingClientRect().top-$('nav').offsetHeight:0)}
+function openTab(n,j=0,move=true){
+stop();tab=n;step=j
+$('#nav').innerHTML=tabs.map(([t,c,i],k)=>`<button aria-pressed="${k===n}" class="${k===n?'active':''}" onclick="openTab(${k},${k===1?step:0})">${icon(i)}${bi(t,c)}</button>`).join('')
+$('#content').innerHTML=[before,during,after][n]()
+
+if(n===1)loadVideo()
+if(n===2){$('#memo').value=log.memo;update();if(answer>=0)choose(answer)}
+if(move)focusLesson()
+}
+const unit={"en": "Climbing", "zh": "登坡技术", "slug": "climb", "level": "Gentle slope", "source": "双板1 · 初级第 3 项", "board": false, "goal": ["Climb a short rise without slipping back.", "在短缓坡上登高，避免后滑。"], "safe": ["Practice with your instructor in a clear area. Check your gear and wait for the signal.", "请在教练选定的空旷区域练习，检查装备，等指令出发。"], "lessons": [["Set", "立刃", "Set", "立刃", "Set both skis across the slope.", "双板横在坡上。", "On the slope, set both skis across the hill on their uphill edges. Let the downhill leg support you while the uphill ski moves.", "横登坡时双板垂直滚落线，让山上侧板刃抓雪，山下腿支撑，山上板先动。", "On a tiny rise, hold still for two seconds.", "在小缓坡保持静止两秒。", 0, 5], ["Step", "跟进", "Step", "跟进", "Step uphill, secure that edge, then follow.", "山上板迈步，立刃站稳，再跟进。", "Transfer your weight only after the first ski grips. Keep the skis parallel and poles clear.", "第一板抓稳再转移重心，双板保持平行，雪杖避开板面。", "Take two side steps and pause after each one.", "横登两步，每步停稳。", 5, 10], ["V step", "八字", "V step", "八字", "For herringbone, open the tips and grip with both inside edges.", "八字登坡时打开板头，用双板内刃抓雪。", "Face uphill. Step diagonally, alternating feet without crossing the tails. On flatter terrain, your coach can show an alternating glide with poles.", "面向山上，左右交替斜前迈步，板尾不交叉。更缓处可由教练示范交替撑杖登坡。", "Form the V on flat snow before trying two uphill steps.", "先在平地摆八字，再尝试向上迈两步。", 10, 15]], "checks": [["Set both skis across the slope.", "双板横在坡上。"], ["Step uphill, secure that edge, then follow.", "山上板迈步，立刃站稳，再跟进。"], ["For herringbone, open the tips and grip with both inside edges.", "八字登坡时打开板头，用双板内刃抓雪。"]], "question": ["Which ski moves first in a side step uphill?", "横登坡先动哪块板？"], "answers": [["The downhill ski", "山下板", "Review this cue with your coach. Step uphill, secure that edge, then follow.", "再和教练核对这个要点。山上板迈步，立刃站稳，再跟进。"], ["The uphill ski", "山上板", "Exactly. Step uphill, secure that edge, then follow.", "正确。山上板迈步，立刃站稳，再跟进。"]], "correct": 1, "replay": 1, "finish": ["Ask your coach to check your next attempt.", "请教练观察下一次练习。"], "coach": ["Side steps use the uphill edges. For a V climb, switch to the inside edges. On a very gentle rise, alternate a ski slide with support from the opposite pole.", "横登坡用山上侧刃，八字登坡用双板内刃。极缓坡交替登坡时，一板前滑，对侧雪杖撑动。"], "info": ["On the slope, set both skis across the hill on their uphill edges. Let the downhill leg support you while the uphill ski moves.", "横登坡时双板垂直滚落线，让山上侧板刃抓雪，山下腿支撑，山上板先动。"], "sources": [false, true, true]};const lessons=unit.lessons;
+function before(){return `<div class="cols"><div><div class="kicker">Your goal</div><h2>${bi(...unit.goal)}</h2>${para(...unit.info)}${note(...unit.safe)}</div>
+<div class="box"><div class="kicker">Watch for these</div>${lessons.map((r,i)=>`<button class="cueRow" onclick="openTab(1,${i})"><b>0${i+1}</b>${bi(r[4],r[5])}<i>▶</i></button>`).join('')}</div></div>
+<div class="btns"><button class="next" onclick="openTab(1)">${bi('Start the lesson →','进入课中演示')}</button><button class="other" onclick="watch()">${bi('Replay demo','回看完整示范')}</button></div>`}
+function during(){
+let [a,b,t,c,en,cn,info,z,drill,d]=lessons[step]
+return `<div class="kicker">${(unit.sources[step]?'Technique map':'AI video')+'　/　0'+(step+1)} </div><div class="steps">${lessons.map(([u,v],i)=>`<button class="${i===step?'on':''}" onclick="openTab(1,${i})">${bi(u,v)}</button>`).join('')}</div>
+<div class="stage"><div class="screen"><video onclick="pausePlay()" playsinline preload="metadata" aria-label="${a}"></video><div class="tools"><button id="pp" aria-label="Play" onclick="pausePlay()">▶</button><button onclick="replay()">↻ Replay</button>${[.5,1].map(n=>`<button class="${n===rate?'on':''}" onclick="speed(${n},this)">${n}×</button>`).join('')}<button onclick="repeat(this)" aria-pressed="false">Loop</button></div></div>
+<div><h2>${bi(t,c)}</h2>${para(info,z)}
+<div class="coach">${para(en,cn)}<button aria-label="Hear the coach" onclick="say(this)">${icon('M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19')}</button></div>
+<div class="cue">YOUR DRILL　/　${step+1}</div>${para(drill,d)}${note('Put your phone away before moving. Wait for your coach’s signal.','出发前收好手机，等教练发出指令。')}
+${step===lessons.length-1?note(...unit.coach):''}<div class="btns"><button class="other" onclick="openTab(${step?'1,'+(step-1):'0'})">← Back</button><button class="next" onclick="openTab(${step===lessons.length-1?'2':'1,'+(step+1)})">${step===lessons.length-1?'Review →':lessons[step+1][0]+' →'}</button></div></div></div>`
+}
+function pausePlay(){let v=player();if(v.paused)v.play().catch(()=>{});else v.pause()}
+function player(){return $('.screen video')}
+function loadVideo(){let v=player(),[s,e]=lessons[step].slice(-2);v.src=src('demo')
+v.onloadedmetadata=()=>{v.currentTime=s+.05;v.playbackRate=rate};v.onerror=()=>{v.onerror=null;v.src="./climb-1080.mp4"}
+v.onpause=()=>{if(player()===v){$('#pp').textContent='▶';$('#pp').setAttribute('aria-label','Play')}}
+v.onplay=()=>{$('#pp').textContent='Ⅱ';$('#pp').setAttribute('aria-label','Pause');if(v.currentTime<s||v.currentTime>=e-.26)v.currentTime=s}
+v.ontimeupdate=()=>{if(v.paused)return;if(v.currentTime>=e-.13){if(v.dataset.loop==='yes')v.currentTime=s;else {v.pause();v.currentTime=e-.24}}}
+v.onended=()=>{if(v.dataset.loop==='yes')replay()}
+}
+function speed(n,el){rate=n;player().playbackRate=n;el.parentNode.querySelectorAll('button').forEach(b=>{if(b.textContent.includes('×'))b.classList.toggle('on',b===el)});player().play().catch(()=>{})}
+function repeat(el){let on=el.classList.toggle('on');el.setAttribute('aria-pressed',on);player().dataset.loop=on?'yes':'no';if(on)player().play().catch(()=>{})}
+function replay(){let v=player();v.currentTime=lessons[step][10];v.play().catch(()=>{})}
+function say(el){stop();if(!window.speechSynthesis){el.textContent='No voice';return}let u=new SpeechSynthesisUtterance(lessons[step][4]);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}
+function after(){
+return `<div class="cols"><div><div class="kicker">After practice</div><h2>${bi('Check your progress','课后自查')}</h2>
+${para(...unit.question)}<div style="margin:18px 0">${unit.answers.map(([e,z],i)=>`<button class="answer" onclick="choose(${i})">${bi(e,z)}</button>`).join('')}</div><div id="feedback" aria-live="polite"></div>
+<button class="other" onclick="openTab(1,unit.replay)">${bi('↻ Watch again','回看动作')}</button></div>
+<div class="box"><div class="row"><h3>${bi('My practice log','我的练习记录')}</h3><b id="score"></b></div>
+${unit.checks.map(([a,b],i)=>`<label class="check"><input type="checkbox" ${log.checks[i]?'checked':''} onchange="log.checks[${i}]=this.checked;update();save()">${bi(a,b)}</label>`).join('')}
+<div id="goal"></div><label><div class="cue">COACH’S NOTE</div><textarea id="memo" maxlength="400" placeholder="One thing to try next time…" oninput="log.memo=this.value;save()"></textarea></label><div id="saved">${bi('Saved on this device only','仅保存在本设备')}</div></div></div>`}
+function update(){let i=[0,1,2].find(k=>!log.checks[k]);$('#score').textContent=log.checks.filter(Boolean).length+' / 3';$('#goal').innerHTML=note(...(i===undefined?unit.finish:unit.lessons[i].slice(8,10)))}
+function choose(i){answer=i;document.querySelectorAll('.answer').forEach((el,k)=>el.className='answer '+(i===k?i===unit.correct?'on':'wrong':''));$('#feedback').innerHTML=note(...unit.answers[i].slice(2))}
+
+try{if(localStorage.uiLang==='EN')language()}catch{};openTab(0,0,false)
+</script><!--Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--><!--Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--></body></html>
